@@ -1,0 +1,17 @@
+Vila dos Seguidores
+Copyright (c) 2026 Vila dos Seguidores. Todos os direitos reservados.
+
+Este repositório contém o site e o jogo oficiais da Vila dos Seguidores
+(https://viladosseguidores.github.io). O código, a arte, os personagens, as músicas,
+os sons, os textos, o nome e a identidade visual são protegidos pela Lei nº 9.610/1998
+(Direitos Autorais) e pela Lei nº 9.609/1998 (Software).
+
+O código está visível publicamente somente porque o site é hospedado no GitHub Pages.
+NENHUMA licença de uso, cópia, modificação, redistribuição ou uso comercial é concedida.
+É permitido jogar no site oficial, compartilhar o link e postar prints ou vídeos do jogo
+citando @vila_dos_seguidoresbr.
+
+Pedidos de licença: Instagram @vila_dos_seguidoresbr.
+
+Exceção: as fontes em /fontes (Jacquard 12 e Pixelify Sans) são distribuídas sob a
+SIL Open Font License 1.1. Os textos das licenças estão em /fontes/OFL-*.txt.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://viladosseguidores.github.io/sitemap.xml
