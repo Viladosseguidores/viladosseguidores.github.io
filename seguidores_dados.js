@@ -1,0 +1,1 @@
+window.SEGUIDORES=[{"nome":"@dw_bonde","data":"2026-12-12","profissao":"lenhador"},{"nome":"@lf_bala_","data":"2026-12-12","profissao":"construtor"}];
