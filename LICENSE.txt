@@ -1,7 +1,7 @@
-Vila dos Seguidores
-Copyright (c) 2026 Vila dos Seguidores. Todos os direitos reservados.
+O Mundo de Valdoria
+Copyright (c) 2026 O Mundo de Valdoria. Todos os direitos reservados.
 
-Este repositório contém o site e o jogo oficiais da Vila dos Seguidores
+Este repositório contém o site e o jogo oficiais do Mundo de Valdoria
 (https://viladosseguidores.github.io). O código, a arte, os personagens, as músicas,
 os sons, os textos, o nome e a identidade visual são protegidos pela Lei nº 9.610/1998
 (Direitos Autorais) e pela Lei nº 9.609/1998 (Software).
