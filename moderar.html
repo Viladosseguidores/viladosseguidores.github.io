@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moderação · O Mundo de Valdoria</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="icone.png"><link href="fontes/fontes.css" rel="stylesheet">
+<style>body{margin:0;background:#1a120c;font-family:"Pixelify Sans",system-ui,sans-serif;color:#2a1a0e}
+main{max-width:720px;margin:16px auto;background:#e9d6a4;border:3px solid #2a1a0e;box-shadow:inset 0 0 0 3px #b88a4a;border-radius:6px;padding:16px}
+h1{margin:0 0 6px;font-size:22px}p{margin:6px 0}input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:2px solid #2a1a0e;background:#fff8e6}
+button{font:inherit;padding:8px 12px;border:2px solid #2a1a0e;cursor:pointer;min-height:40px}.ok{background:#2f7a3a;color:#fff}.no{background:#7a1f18;color:#fff}.neu{background:#f1e2b6}
+.c{background:#fff8e6;border:2px solid #8a6a3a;padding:10px;margin:10px 0;display:grid;gap:6px}.c b{font-size:18px}.cod{font-size:22px;letter-spacing:2px;background:#2a1a0e;color:#f2c94c;padding:4px 8px;display:inline-block}
+.row{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:13px;padding:2px 6px;border:1px solid}.v{color:#2f7a3a}.r{color:#7a1f18}.p{color:#8a5a00}#msg{font-weight:700}a{color:#7a1f18}</style></head>
+<body><main><h1>🛡️ Moderação dos reinos</h1>
+<p>Confira se o código está na bio do perfil e aprove. Só contas aprovadas contam no placar e na obra do castelo.</p>
+<div id="entrar"><p><label for="k">Chave de moderação</label></p><input id="k" type="password" autocomplete="current-password"><p class="row"><button class="ok" id="go">Entrar</button><label><input type="checkbox" id="lembrar" style="width:auto"> lembrar neste aparelho</label></p></div>
+<p id="msg"></p><div class="row" id="topo" hidden><button class="neu" id="atual">↻ Atualizar</button><button class="neu" id="sair">Sair</button></div><div id="lista"></div></main>
+<script>
+const SB={"url": "https://zbruihisaqusgcknhboc.supabase.co", "key": "sb_publishable_7XaHxfYOn0BojlRTY6GPZg_2dj1hl6i"},$=i=>document.getElementById(i);let K=localStorage.getItem('vila_mod')||'';
+const rpc=(f,a)=>fetch(SB.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify(a)}).then(r=>r.json());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const perfil=(rede,nome)=>{const u=nome.replace(/^@/,'');return rede==='tiktok'?'https://www.tiktok.com/@'+encodeURIComponent(u):'https://www.youtube.com/@'+encodeURIComponent(u);};
+async function carregar(){$('msg').textContent='Carregando…';const d=await rpc('mod_lista',{p_chave:K}).catch(()=>null);
+  if(!d||d.erro||d.message){$('msg').textContent='❌ '+((d&&(d.erro||d.message))||'sem conexão');$('entrar').hidden=false;$('topo').hidden=true;localStorage.removeItem('vila_mod');return;}
+  $('entrar').hidden=true;$('topo').hidden=false;const pend=d.filter(x=>!x.verificado&&!x.recusado);$('msg').textContent=pend.length?'⏳ '+pend.length+' aguardando':'✅ Nada aguardando';
+  $('lista').innerHTML=d.length?d.map(x=>`<div class="c"><div><b>${x.rede==='tiktok'?'🎵':'▶️'} ${esc(x.nome)}</b> <span class="tag ${x.verificado?'v':x.recusado?'r':'p'}">${x.verificado?'✔ aprovado':x.recusado?'✖ recusado':'⏳ aguardando'}</span></div>
+    ${x.verificado?'':`<div>Código para a bio: <span class="cod">${esc(x.codigo||'')}</span></div>`}<div><a href="${perfil(x.rede,x.nome)}" target="_blank" rel="noopener">Abrir o perfil ↗</a> · criado em ${new Date(x.criado).toLocaleString('pt-BR')}</div>
+    <div class="row">${x.verificado?'':`<button class="ok" data-n="${esc(x.nome)}" data-a="1">✔ Aprovar</button>`}${x.recusado?'':`<button class="no" data-n="${esc(x.nome)}" data-a="0">✖ ${x.verificado?'Remover verificação':'Recusar'}</button>`}</div></div>`).join(''):'<p>Nenhuma conta do TikTok ou do YouTube ainda.</p>';}
+$('lista').onclick=async e=>{const b=e.target.closest('button[data-n]');if(!b)return;const ap=b.dataset.a==='1';if(!ap&&!confirm('Recusar '+b.dataset.n+'? A pessoa recebe um código novo e pode tentar de novo.'))return;
+  b.disabled=true;const r=await rpc('mod_decidir',{p_chave:K,p_nome:b.dataset.n,p_aprovar:ap}).catch(()=>null);if(r!=='ok')alert('Não deu certo: '+(r&&(r.message||r)));carregar();};
+$('go').onclick=()=>{K=$('k').value.trim();if($('lembrar').checked)localStorage.setItem('vila_mod',K);$('k').value='';carregar();};
+$('k').onkeydown=e=>{if(e.key==='Enter')$('go').click();};$('atual').onclick=carregar;$('sair').onclick=()=>{K='';localStorage.removeItem('vila_mod');$('lista').innerHTML='';$('msg').textContent='';$('entrar').hidden=false;$('topo').hidden=true;};
+if(K)carregar();
+</script></body></html>
